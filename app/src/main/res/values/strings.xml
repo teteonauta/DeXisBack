@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeX Clássico</string>
+    <string name="tile_label">DeX Clássico</string>
+    <string name="xposed_description">Ativa a interface DeX estilo PC (DexSpace, DexTaskbarWindow, DesktopFirst e ocultamento da StatusBar) diretamente na tela interna do Galaxy Tab S10 FE (One UI 9).</string>
+</resources>

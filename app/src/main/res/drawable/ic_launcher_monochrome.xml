@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- One UI monochrome themed icon matching the DeX monitor + windows + taskbar silhouette -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M35.5,34.2h37c4.8,0 8.7,3.9 8.7,8.7v15.4c0,4.8 -3.9,8.7 -8.7,8.7h-37c-4.8,0 -8.7,-3.9 -8.7,-8.7V42.9C26.8,38.1 30.7,34.2 35.5,34.2zM35.8,40.8c-1.8,0 -3.2,1.4 -3.2,3.2v7.6c0,1.8 1.4,3.2 3.2,3.2h13.6c1.8,0 3.2,-1.4 3.2,-3.2V44c0,-1.8 -1.4,-3.2 -3.2,-3.2H35.8zM58.4,40.8c-1.8,0 -3.2,1.4 -3.2,3.2v7.6c0,1.8 1.4,3.2 3.2,3.2h6.8c1.8,0 3.2,-1.4 3.2,-3.2V44c0,-1.8 -1.4,-3.2 -3.2,-3.2H58.4zM34.4,57.4c-1,0 -1.8,0.8 -1.8,1.8s0.8,1.8 1.8,1.8h39.2c1,0 1.8,-0.8 1.8,-1.8s-0.8,-1.8 -1.8,-1.8H34.4z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M45.8,69.6h16.4c1.2,0 2.1,0.9 2.1,2.1s-0.9,2.1 -2.1,2.1H45.8c-1.2,0 -2.1,-0.9 -2.1,-2.1S44.6,69.6 45.8,69.6z" />
+</vector>

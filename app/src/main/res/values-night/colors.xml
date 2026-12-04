@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Authentic One UI 9 Dark Palette (extracted from Galaxy Tab S10 FE SecSettings.apk) -->
+    <color name="oneui_canvas">#FF010102</color>
+    <color name="oneui_card">#FF17171A</color>
+    <color name="oneui_switchbar_on">#FF1B2538</color>
+    <color name="oneui_switchbar_off">#FF17171A</color>
+    <color name="oneui_primary">#FF387AFF</color>
+    <color name="oneui_primary_dark">#FF5D96FF</color>
+    <color name="oneui_text_primary">#FFFCFCFF</color>
+    <color name="oneui_text_secondary">#FFA3A3A7</color>
+    <color name="oneui_subheader">#FF96969C</color>
+    <color name="oneui_divider">#FF2E2E32</color>
+    <color name="oneui_segment_bg">#FF252528</color>
+    <color name="oneui_segment_selected">#FF3A3A3F</color>
+    <color name="oneui_switch_track_off">#FF5E5E64</color>
+    <color name="oneui_ripple">#20FFFFFF</color>
+    <color name="oneui_status_ok">#FF28C988</color>
+    <color name="oneui_status_warn">#FFF5A524</color>
+
+    <!-- Hero illustration palette (Dark) -->
+    <color name="oneui_hero_bg">#FF1F2127</color>
+    <color name="oneui_hero_bezel">#FF343740</color>
+    <color name="oneui_hero_wall_top">#FF12233E</color>
+    <color name="oneui_hero_wall_bot">#FF1C355E</color>
+    <color name="oneui_hero_window">#FF252932</color>
+    <color name="oneui_hero_window_bar">#FF2E3440</color>
+    <color name="oneui_hero_taskbar">#E6181B22</color>
+</resources>

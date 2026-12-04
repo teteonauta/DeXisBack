@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Clean One UI 9 QS tile icon: rounded desktop frame + two windows + stand -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M5.2,4.2h13.6c1.32,0 2.4,1.08 2.4,2.4v8.2c0,1.32 -1.08,2.4 -2.4,2.4H5.2c-1.32,0 -2.4,-1.08 -2.4,-2.4V6.6C2.8,5.28 3.88,4.2 5.2,4.2z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6.4,7.4h5.4c0.66,0 1.2,0.54 1.2,1.2v2.4c0,0.66 -0.54,1.2 -1.2,1.2H6.4c-0.66,0 -1.2,-0.54 -1.2,-1.2V8.6C5.2,7.94 5.74,7.4 6.4,7.4z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M15.6,7.4h2.0c0.66,0 1.2,0.54 1.2,1.2v2.4c0,0.66 -0.54,1.2 -1.2,1.2h-2.0c-0.66,0 -1.2,-0.54 -1.2,-1.2V8.6C14.4,7.94 14.94,7.4 15.6,7.4z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M6.2,14.5h11.6"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M8.5,20.1h7.0"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+</vector>
