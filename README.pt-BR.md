@@ -40,26 +40,25 @@ O **DeXisBack** é um módulo Xposed / LSPosed open source que desbloqueia e ada
 
 ## Funcionalidades
 
-- **Interface autêntica do DeX Clássico (`DexSpace`) no `Display#0`** — Barra de tarefas estilo PC (`DexTaskbarWindow`), Gaveta de Aplicativos (`OverlayApps`), Pesquisa (Finder), Bandeja do Sistema (Captura de tela, Som, Notificações, Wi-Fi, Bateria, Relógio/Data), Painel Rápido do DeX e popup do Calendário.
-- **Janelamento real de PC sem cortes nem espaços vazios**:
-  - Oculta completamente a barra de status superior durante o DeX Clássico.
-  - Janelas maximizadas e divididas encostam perfeitamente em `y = 0` (eliminando o espaço fantasma de `53px` da barra de status) e terminam rente acima da barra de tarefas (sem clipar por baixo).
-  - Apps em tela cheia revelam os botões **Minimizar / Restaurar / Fechar** ao deslizar da borda superior ou encostar o mouse no topo (ativando o `CaptionInputEventReceiver` de tela externa no `Display#0`).
-- **Largura mínima automática de `952dp`**:
-  - Ajusta automaticamente a densidade para `952dp` (`242 dpi` em `1440×2304`) ao entrar no DeX Clássico e restaura exatamente a densidade anterior (padrão ou customizada) ao sair.
-- **Bandeja do sistema e painéis polidos**:
-  - Escala ajustável da barra de tarefas (`1,25x`, `1,5x` padrão, `1,75x`) sincronizada com o `TaskbarInsetController`.
-  - Ícones equilibrados (Wi-Fi, Bateria e Notificações compactos; Som, Captura de tela e Data/Hora no tamanho confortável).
-  - Suprime o painel de volume duplicado da SystemUI para exibir apenas a barra de volume do DeX.
-  - Popup do Calendário ampliado com tipografia e setas proporcionais no `RemoteViews`.
-- **Interações nativas da área de trabalho do DeX**:
-  - Destrava Widgets no DeX (`SUPPORT_WIDGET_IN_DEX`) e restaura o **menu de contexto completo com 3 opções** (**Papel de parede**, **Widgets** e **Configurações**) tanto no **clique com o botão direito** quanto ao **segurar o dedo** em um espaço vazio da área de trabalho.
-  - Intercepta o botão **"Desconectar visor"** no painel rápido do DeX para sair do DeX Clássico diretamente com animação e restauração de DPI — sem precisar abrir o app.
-- **Animação de transição em tela cheia a 90 FPS**:
-  - Renderizada diretamente pela SystemUI (`TYPE_SECURE_SYSTEM_OVERLAY`), garantindo tela cheia real tanto na entrada quanto na saída.
-  - Exibe `"Samsung"` ↔ `"Samsung DeX"` em `SamsungSharpSans-Bold` com efeito óptico em GPU (`RenderEffect`) de **materialização / desmaterialização**, disparando a troca de DPI fora da UI thread apenas após o fim do movimento para manter 90 FPS lisos.
-- **Aplicativo nativo no estilo One UI 9 + Botão no Painel Rápido**:
-  - Interface fiel às Configurações da One UI 9 (Modo Claro/Escuro automático com tokens oficiais, blocos de foco de `26dp`, cabeçalho expansível, switches customizados One UI 9 e ícone adaptativo 3D com suporte a ícones temáticos).
+- **DeX Clássico direto na tela interna** — Roda a interface autêntica do Samsung DeX estilo PC (`DexSpace`, barra de tarefas inferior, Gaveta de Aplicativos, Pesquisa/Finder, Bandeja do Sistema, Painel Rápido e Calendário) diretamente na tela do tablet.
+- **Experiência completa de janelas de PC** — Janelas livres flutuantes, encaixe lado a lado (tela dividida), controles de minimizar/restaurar/fechar, barra de status superior oculta e revelação dos botões ao deslizar do topo ou encostar o mouse em apps em tela cheia.
+- **Widgets e menu de contexto com 3 opções na área de trabalho** — Libera widgets na área de trabalho do DeX e oferece o menu completo (**Papel de parede**, **Widgets** e **Configurações**) tanto no **clique com o botão direito** quanto ao **segurar o dedo** na área de trabalho.
+- **Entrada e saída práticas** — Ative pelo aplicativo ou pelo botão no Painel Rápido, e saia diretamente pelo botão **"Desconectar visor"** no painel rápido do próprio DeX, sem precisar abrir o app.
+- **Animação de transição em tela cheia** — Transição suave `"Samsung"` ↔ `"Samsung DeX"` com `SamsungSharpSans-Bold` e efeito óptico de materialização/desmaterialização.
+- **Aplicativo nativo no estilo One UI 9** — Interface fiel à One UI 9 (Modo Claro/Escuro automático, blocos de foco de `26dp`, cabeçalho expansível, ícone adaptativo 3D + ícone temático monocromático) com opções de escala da barra de tarefas (`1,25x`, `1,5x`, `1,75x`), ocultamento da barra de status e janelamento.
+
+---
+
+## Correções e Adaptações para a Tela Interna
+
+Como a Samsung projetou o `DexSpace` exclusivamente para monitores externos de `160 dpi`, diversas correções e ajustes no sistema precisaram ser feitos para que ele funcionasse de forma natural e bem proporcionada na tela interna de alta densidade do tablet:
+
+- **Limites e encaixe das janelas**: Zerados os stable insets superiores no `system_server` e na SystemUI para que janelas maximizadas e divididas encostem em `y = 0` (eliminando o espaço fantasma de `53px` da barra de status) e terminem rente acima da barra de tarefas sem clipar.
+- **Densidade automática de `952dp`**: Ajusta a largura mínima para `952dp` (`242 dpi` em `1440×2304`) enquanto o DeX Clássico está ativo para manter proporções adequadas de desktop, restaurando exatamente o DPI anterior (padrão ou customizado) ao sair.
+- **Proporção da barra, bandeja e popups**: Corrigida a escala individual de componentes na `DexTaskbarWindow`, ícones da bandeja (Wi-Fi, Bateria e Notificações compactos; Som, Captura de tela e Data/Hora no tamanho confortável), Gaveta de Apps e popup do Calendário (incluindo ampliação da fonte no `RemoteViews`).
+- **Painel de volume único**: Suprimida a barra de volume duplicada da SystemUI durante o DeX Clássico para exibir somente a barra de volume do DeX.
+- **Animação sem engasgos**: A troca de DPI foi movida para background após o término do movimento do logo para evitar travamentos de relayout durante a animação a 90 FPS.
+- **Adaptação para tela sensível ao toque**: Adicionado suporte a toque longo em espaços vazios da área de trabalho (já que o DeX externo só escutava clique direito de mouse) e habilitado o detector de barra superior em tela cheia no `Display#0`.
 
 ---
 

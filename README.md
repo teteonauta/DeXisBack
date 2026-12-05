@@ -40,26 +40,25 @@ However, **Classic DeX is still completely present inside One UI 9's system APKs
 
 ## Features
 
-- **Authentic Classic DeX Desktop (`DexSpace`) on `Display#0`** — Full PC-style `DexTaskbarWindow`, App Drawer (`OverlayApps`), Finder search, System Tray (Screenshot, Sound, Notifications, Wi-Fi, Battery, Clock/Date), Quick Settings panel, and Calendar popup.
-- **True PC Windowing & Zero Clipping**:
-  - Hides the top Android status bar completely while Classic DeX is active.
-  - Maximized and edge-snapped windows sit flush at `y = 0` (eliminating the `+53px` ghost status bar gap) and stop cleanly right above the DeX taskbar (zero bottom clipping).
-  - Fullscreen apps reveal Minimize / Restore / Close window controls when swiping down or hovering at the top edge (enabling Samsung's external-display `CaptionInputEventReceiver` on `Display#0`).
-- **Automatic `952dp` Smallest-Width Scaling**:
-  - Automatically switches display density to `952dp` (`242 dpi` on `1440×2304`) when entering Classic DeX for crisp desktop proportions, and restores your exact previous density (stock or custom) when exiting.
-- **Polished System Tray & Popups**:
-  - Proportional taskbar scaling (`1.25x`, `1.5x` default, `1.75x`) synchronized with `TaskbarInsetController`.
-  - Balanced tray icons (compact Wi-Fi, Battery, Notifications alongside full-size Sound, Screenshot, and Clock/Date).
-  - Suppresses the duplicate tablet volume overlay so only the DeX volume bar appears.
-  - Enlarged Calendar popup with scaled `RemoteViews` typography and arrow icons.
-- **Native DeX Desktop Interactions**:
-  - Unlocks Widgets in DeX (`SUPPORT_WIDGET_IN_DEX`) and restores the full **3-option desktop context menu** (**Wallpapers**, **Widgets**, **Settings**) for both **mouse right-click** and **touchscreen long-press** on empty desktop space.
-  - Hooks the **"Disconnect display"** (*"Desconectar visor"*) Quick Settings tile inside DeX to cleanly exit Classic DeX with animation and automatic DPI restoration — no need to open the app to turn DeX off.
-- **90 FPS Fullscreen Transition Animation**:
-  - Rendered directly from SystemUI (`TYPE_SECURE_SYSTEM_OVERLAY`) so it is always fullscreen on both enter and exit.
-  - Features `"Samsung"` ↔ `"Samsung DeX"` in bold `SamsungSharpSans-Bold` with a GPU `RenderEffect` optical **materialize / dematerialize** blur + scale transition, scheduling the DPI switch off the UI thread after the slide completes so frame pacing stays locked at 90 FPS.
-- **Native One UI 9 Companion App & Quick Settings Tile**:
-  - Designed to match One UI 9 Settings (automatic Light/Dark mode, `26dp` focus blocks, expandable Viewing Area header, custom One UI 9 pill switches, adaptive 3D One UI icon + monochrome themed icon).
+- **Classic DeX on the Internal Display** — Runs Samsung's authentic PC-style DeX desktop (`DexSpace`, bottom taskbar, App Drawer, Finder, System Tray, Quick Settings, and Calendar) directly on the tablet's built-in screen.
+- **Full PC Windowing Experience** — Freeform floating windows, edge-snap split screen, clean maximize/minimize/close window controls, hidden top status bar, and top-edge swipe/hover controls while in fullscreen apps.
+- **Desktop Widgets & 3-Option Context Menu** — Unlocks widgets on the DeX desktop and provides the full context menu (**Wallpapers**, **Widgets**, **Settings**) via both **mouse right-click** and **touchscreen long-press**.
+- **Seamless Entry & Exit** — Toggle Classic DeX from the companion app or the Quick Settings tile, and exit directly from DeX's **"Disconnect display"** (*"Desconectar visor"*) button without reopening the app.
+- **Fullscreen Transition Animation** — Smooth `"Samsung"` ↔ `"Samsung DeX"` fullscreen transition featuring `SamsungSharpSans-Bold` with an optical materialize/dematerialize effect.
+- **Native One UI 9 Companion App** — Follows One UI 9 design language (automatic Light/Dark mode, `26dp` focus blocks, expandable header, adaptive 3D icon + monochrome themed icon) with options for taskbar scale (`1.25x`, `1.5x`, `1.75x`), status bar hiding, and desktop windowing.
+
+---
+
+## Adjustments & Fixes for Internal Display
+
+Because Samsung designed `DexSpace` exclusively for external `160 dpi` monitors, several system-level adjustments and fixes were required to make it look and behave natively on the tablet's high-DPI internal screen:
+
+- **Window Bounds & Insets**: Zeroed top stable insets in `system_server` and SystemUI so maximized and snapped windows sit flush at `y = 0` (fixing the `+53px` ghost status bar gap) and stop cleanly above the taskbar without bottom clipping.
+- **Automatic `952dp` Desktop Density**: Switches display smallest-width to `952dp` (`242 dpi` on `1440×2304`) while Classic DeX is active so desktop layouts fit properly, and restores your exact previous density (stock or custom) upon exiting.
+- **Taskbar, Tray & Popup Scaling**: Corrected per-component density scaling across `DexTaskbarWindow`, tray icons (keeping Wi-Fi, Battery, and Notifications compact while preserving full-size Sound, Screenshot, and Clock/Date), Apps Drawer, and the Calendar popup (including scaling its `RemoteViews` typography).
+- **Single Volume Panel**: Suppressed the duplicate SystemUI tablet volume overlay while in Classic DeX so only the DeX volume bar appears.
+- **Stutter-Free Transition**: Moved the display density switch off the UI thread until after the logo slide finishes so SystemUI's configuration relayout never drops frames during the animation.
+- **Touchscreen Support**: Added touch long-press detection on empty desktop cells (since external DeX only listens for mouse right-click) and enabled external-display fullscreen caption touch detection on `Display#0`.
 
 ---
 
